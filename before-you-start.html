@@ -75,6 +75,71 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
+<!-- Draggable sidebar width (author's wish, 2026-11-29): drag the right edge of the left sidebar; the width is remembered
+     in this browser (localStorage). Only for the wide layout with a docked sidebar; double-click the edge to reset. -->
+<style>
+#sidebar-resizer { position: fixed; top: 0; bottom: 0; width: 8px; cursor: col-resize; z-index: 1040; }
+#sidebar-resizer:hover, #sidebar-resizer.active { background: rgba(30, 100, 200, 0.18); }
+@media (max-width: 991.98px) { #sidebar-resizer { display: none; } }
+/* (author 2026-11-29) menu titles that do not fit: one line with "…" instead of wrapping; the full title on hover */
+#quarto-sidebar .sidebar-item-container, #quarto-sidebar .sidebar-link { min-width: 0; }
+#quarto-sidebar .sidebar-link { overflow: hidden; }
+#quarto-sidebar .menu-text { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+</style>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var KEY = "gisCourseSidebarWidth", MIN = 180, MAX = 520;
+  var content = document.getElementById("quarto-content");
+  var sidebar = document.getElementById("quarto-sidebar");
+  if (!content || !sidebar || !document.body.classList.contains("docked")) return;
+  var wide = window.matchMedia("(min-width: 992px)");
+  function template(w) {
+    // the same columns as Quarto's docked layout, with the sidebar part replaced by one column of w px
+    return "[screen-start] 0px [screen-start-inset page-start] " + w + "px [page-start-inset] 0px [body-start-outset] 0px " +
+      "[body-start] 2rem [body-content-start] minmax(400px, calc(1160px - 4rem)) [body-content-end] 2rem [body-end] 56px " +
+      "[body-end-outset] minmax(56px, 112px) [page-end-inset] 56px [page-end] 5fr [screen-end-inset] 2rem [screen-end]";
+  }
+  var handle = document.createElement("div");
+  handle.id = "sidebar-resizer";
+  handle.title = "Drag to change the width of the menu (double-click: default)";
+  document.body.appendChild(handle);
+  function place() {
+    var r = sidebar.getBoundingClientRect();
+    handle.style.left = (r.right - 4) + "px";
+    handle.style.display = wide.matches ? "block" : "none";
+  }
+  function apply(w) {
+    if (!wide.matches || !w) { content.style.gridTemplateColumns = ""; place(); return; }
+    content.style.gridTemplateColumns = template(w);
+    place();
+  }
+  var saved = null;
+  try { saved = parseInt(localStorage.getItem(KEY), 10) || null; } catch (e) {}
+  apply(saved);
+  window.addEventListener("resize", function () { apply(saved); });
+  var dragging = false;
+  handle.addEventListener("mousedown", function (e) { dragging = true; handle.classList.add("active"); e.preventDefault(); });
+  document.addEventListener("mousemove", function (e) {
+    if (!dragging) return;
+    saved = Math.max(MIN, Math.min(MAX, Math.round(e.clientX - sidebar.getBoundingClientRect().left)));
+    apply(saved);
+  });
+  document.addEventListener("mouseup", function () {
+    if (!dragging) return;
+    dragging = false; handle.classList.remove("active");
+    try { localStorage.setItem(KEY, String(saved)); } catch (e) {}
+  });
+  handle.addEventListener("dblclick", function () {
+    saved = null;
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    apply(null);
+  });
+  // the full title as a tooltip, for titles cut off with "…"
+  sidebar.querySelectorAll(".menu-text").forEach(function (t) { if (!t.title) t.title = t.textContent.trim(); });
+  setTimeout(place, 300);
+});
+</script>
 
 
 <link rel="stylesheet" href="styles.css">

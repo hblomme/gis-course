@@ -78,6 +78,71 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
+<!-- Draggable sidebar width (author's wish, 2026-11-29): drag the right edge of the left sidebar; the width is remembered
+     in this browser (localStorage). Only for the wide layout with a docked sidebar; double-click the edge to reset. -->
+<style>
+#sidebar-resizer { position: fixed; top: 0; bottom: 0; width: 8px; cursor: col-resize; z-index: 1040; }
+#sidebar-resizer:hover, #sidebar-resizer.active { background: rgba(30, 100, 200, 0.18); }
+@media (max-width: 991.98px) { #sidebar-resizer { display: none; } }
+/* (author 2026-11-29) menu titles that do not fit: one line with "…" instead of wrapping; the full title on hover */
+#quarto-sidebar .sidebar-item-container, #quarto-sidebar .sidebar-link { min-width: 0; }
+#quarto-sidebar .sidebar-link { overflow: hidden; }
+#quarto-sidebar .menu-text { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+</style>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var KEY = "gisCourseSidebarWidth", MIN = 180, MAX = 520;
+  var content = document.getElementById("quarto-content");
+  var sidebar = document.getElementById("quarto-sidebar");
+  if (!content || !sidebar || !document.body.classList.contains("docked")) return;
+  var wide = window.matchMedia("(min-width: 992px)");
+  function template(w) {
+    // the same columns as Quarto's docked layout, with the sidebar part replaced by one column of w px
+    return "[screen-start] 0px [screen-start-inset page-start] " + w + "px [page-start-inset] 0px [body-start-outset] 0px " +
+      "[body-start] 2rem [body-content-start] minmax(400px, calc(1160px - 4rem)) [body-content-end] 2rem [body-end] 56px " +
+      "[body-end-outset] minmax(56px, 112px) [page-end-inset] 56px [page-end] 5fr [screen-end-inset] 2rem [screen-end]";
+  }
+  var handle = document.createElement("div");
+  handle.id = "sidebar-resizer";
+  handle.title = "Drag to change the width of the menu (double-click: default)";
+  document.body.appendChild(handle);
+  function place() {
+    var r = sidebar.getBoundingClientRect();
+    handle.style.left = (r.right - 4) + "px";
+    handle.style.display = wide.matches ? "block" : "none";
+  }
+  function apply(w) {
+    if (!wide.matches || !w) { content.style.gridTemplateColumns = ""; place(); return; }
+    content.style.gridTemplateColumns = template(w);
+    place();
+  }
+  var saved = null;
+  try { saved = parseInt(localStorage.getItem(KEY), 10) || null; } catch (e) {}
+  apply(saved);
+  window.addEventListener("resize", function () { apply(saved); });
+  var dragging = false;
+  handle.addEventListener("mousedown", function (e) { dragging = true; handle.classList.add("active"); e.preventDefault(); });
+  document.addEventListener("mousemove", function (e) {
+    if (!dragging) return;
+    saved = Math.max(MIN, Math.min(MAX, Math.round(e.clientX - sidebar.getBoundingClientRect().left)));
+    apply(saved);
+  });
+  document.addEventListener("mouseup", function () {
+    if (!dragging) return;
+    dragging = false; handle.classList.remove("active");
+    try { localStorage.setItem(KEY, String(saved)); } catch (e) {}
+  });
+  handle.addEventListener("dblclick", function () {
+    saved = null;
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    apply(null);
+  });
+  // the full title as a tooltip, for titles cut off with "…"
+  sidebar.querySelectorAll(".menu-text").forEach(function (t) { if (!t.title) t.title = t.textContent.trim(); });
+  setTimeout(place, 300);
+});
+</script>
 
 
 <link rel="stylesheet" href="../styles.css">
@@ -1210,43 +1275,56 @@ ul.task-list li input[type="checkbox"] {
 <h2 class="anchored" data-anchor-id="attributes-toolbar"><span class="ref">C</span>: Attributes Toolbar (querying information)</h2>
 <p><a href="../images-v4/basics/map-navigation-04.png" class="lightbox" data-gallery="quarto-lightbox-gallery-10"><img src="../images-v4/basics/map-navigation-04.png" class="img-fluid" width="474"></a></p>
 <table class="caption-top table">
+<colgroup>
+<col style="width: 14%">
+<col style="width: 11%">
+<col style="width: 72%">
+<col style="width: 0%">
+</colgroup>
 <tbody>
 <tr class="odd">
-<td><img src="../images-v4/basics/icons/mActionIdentify.svg" class="btn-icon no-lightbox img-fluid"></td>
-<td><strong>Identify Features</strong></td>
-<td><p>Click a raster cell or a vector object in the map canvas to see its attribute values. They appear in the <em>Identify Results</em> panel; click an empty part of the map to clear it.</p>
+<td rowspan="2">================================================================================== <img src="../images-v4/basics/icons/mActionIdentify.svg" class="btn-icon no-lightbox img-fluid"></td>
+<td rowspan="2">================================================================== <strong>Identify Features</strong></td>
+<td rowspan="2"><p>============================================================================================================================================================================================================================================================================================================================================================================================================================= Click a raster cell or a vector object in the map canvas to see its attribute values. They appear in the <em>Identify Results</em> panel; click an empty part of the map to clear it.</p>
 <p><img src="../images-v4/basics/map-navigation-05.png" class="img-fluid" style="vertical-align:top;width:48.0%"> <img src="../images-v4/basics/map-navigation-06.png" class="img-fluid" style="vertical-align:top;width:48.0%"></p>
 <p><span class="small">Left: a vector feature (a state). Right: a raster cell (a temperature value).</span></p>
 <p>By default, QGIS only looks in the layer that is selected in the <em>Layers</em> panel. To include other layers, change the <em>Mode</em> at the bottom of the panel, for example to <em>Top Down</em> (all layers). If you see no results, check this setting first.</p></td>
+<td></td>
 </tr>
 <tr class="even">
-<td><img src="../images-v4/basics/icons/mActionCalculateField.svg" class="btn-icon no-lightbox img-fluid"></td>
-<td><strong>Open Field Calculator</strong></td>
-<td>With the <em>Field Calculator</em> you can calculate attribute values. See <a href="../expressions/field-calculator.html">Expressions</a>. |</td>
+<td></td>
 </tr>
 <tr class="odd">
-<td><img src="../images-v4/basics/icons/processingAlgorithm.svg" class="btn-icon no-lightbox img-fluid"></td>
-<td><strong>Toolbox</strong></td>
-<td>This button opens the <em>Processing Toolbox</em>: a panel with hundreds of tools to analyse and edit your data. See Vector processing tools and Raster processing tools.</td>
+<td><img src="../images-v4/basics/icons/mActionCalculateField.svg" class="btn-icon no-lightbox img-fluid"></td>
+<td><strong>Open Field Calculator</strong></td>
+<td colspan="2">With the <em>Field Calculator</em> you can calculate attribute values. See <a href="../expressions/field-calculator.html">Expressions</a>. |</td>
 </tr>
 <tr class="even">
+<td><img src="../images-v4/basics/icons/processingAlgorithm.svg" class="btn-icon no-lightbox img-fluid"></td>
+<td><strong>Toolbox</strong></td>
+<td colspan="2">This button opens the <em>Processing Toolbox</em>: a panel with hundreds of tools to analyse and edit your data. See Vector processing tools and Raster processing tools.</td>
+</tr>
+<tr class="odd">
 <td><img src="../images-v4/basics/icons/mActionSum.svg" class="btn-icon no-lightbox img-fluid"></td>
 <td><strong>Show Statistical Summary</strong></td>
 <td>Opens a tool to calculate statistics. See <a href="../querying/statistical-queries.html">Statistical queries</a>.</td>
+<td></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><img src="../images-v4/basics/icons/mActionOpenTable.svg" class="btn-icon no-lightbox img-fluid"></td>
 <td><strong>Open Attribute Table</strong></td>
 <td><p>This opens the attribute table of the layer that is selected in the <em>Layers</em> panel.</p>
 <p>Selections are linked: features you select in the map canvas are also selected in the table, and the other way round.</p>
 <p>See <a href="../visualisation/attribute-table.html">The attribute table</a>.</p></td>
+<td></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><img src="../images-v4/basics/icons/mActionMeasure.svg" class="btn-icon no-lightbox img-fluid"></td>
 <td><strong>Measure</strong></td>
 <td><p>With this tool you can measure distances, areas… Click a start point, click the next points and right-click to stop. As soon as you use the tool, a window opens in which you see the result of your measurement.</p>
 <p><a href="../images-v4/basics/map-navigation-07.png" class="lightbox" data-gallery="quarto-lightbox-gallery-11"><img src="../images-v4/basics/map-navigation-07.png" class="img-fluid"></a></p>
 <p><span class="small">Measuring an area. Background map © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.</span></p></td>
+<td></td>
 </tr>
 </tbody>
 </table>
