@@ -1235,7 +1235,7 @@ document.addEventListener("DOMContentLoaded", function () {
 </nav>
     </div>
 <!-- main -->
-<main class="content page-columns page-full" id="quarto-document-content">
+<main class="content" id="quarto-document-content">
 
 <header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../querying/querying-intro.html">10 Querying data</a></li><li class="breadcrumb-item"><a href="../querying/statistical-queries.html">10.4 Vector statistics</a></li><li class="breadcrumb-item"><a href="../querying/geometry-statistics.html">10.4.2 Location-based statistics</a></li></ol></nav>
 <div class="quarto-title">
@@ -1295,19 +1295,15 @@ document.addEventListener("DOMContentLoaded", function () {
 </div>
 </div>
 </section>
-<section id="other-tools" class="level2 page-columns page-full">
+<section id="other-tools" class="level2">
 <h2 class="anchored" data-anchor-id="other-tools">Other tools</h2>
 <p>Below are a few other options, all in the <em>Processing Toolbox</em>.</p>
 <ul>
-<li>You can apply <span class="menu-path"><em>Vector analysis ▸ Nearest neighbour analysis</em></span> to a vector layer with point geometries. Among other things, it calculates the mean distance from each point to its nearest neighbouring point.</li>
-<li>You can apply <span class="menu-path"><em>Vector analysis ▸ Distance to nearest hub (points)</em></span> or <em>(line to hub)</em> to two layers. For each feature of one layer, it finds the nearest feature (the <em>hub</em>) of another layer and calculates the distance to it. The <em>line to hub</em> variant also draws a line to that hub.</li>
+<li>You can apply <span class="menu-path"><em>Vector analysis ▸ Distance to nearest hub</em></span> to two layers. For each feature of one layer, it finds the nearest feature (the <em>hub</em>) of another layer and calculates the distance to it. It creates two layers: <em>Hub points</em> (the features with the name of and the distance to their hub) and <em>Hub lines</em> (the same, with a line to the hub).</li>
 <li>You can apply <span class="menu-path"><em>Vector analysis ▸ Overlap analysis</em></span> to a polygon layer. For each polygon, it calculates how much of its area overlaps with another layer, as an area and as a percentage.</li>
 </ul>
-<p>For example, for the Civil War battles (in EPSG:5070, a CRS in metres), <em>Nearest neighbour analysis</em> gives a mean distance of about 47 km to the nearest other battle. On the map, each black line connects a battle with the nearest other battle:</p>
-<div class="side-by-side column-page-right">
-<p><a href="../images-v4/querying/statistical-queries-04map.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4"><img src="../images-v4/querying/statistical-queries-04map.png" class="img-fluid" width="405"></a></p>
-<p><a href="../images-v4/querying/statistical-queries-04.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5"><img src="../images-v4/querying/statistical-queries-04.png" class="img-fluid" width="342"></a></p>
-</div>
+<p>For example, <em>Distance to nearest hub</em> connects every Civil War battle (red) with the nearest major city (grey) in its <em>Hub lines</em> layer. In EPSG:5070, a CRS in metres, the battles lie on average about 42 km from the nearest major city.</p>
+<p><a href="../images-v4/querying/statistical-queries-hubmap.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4"><img src="../images-v4/querying/statistical-queries-hubmap.png" class="img-fluid" width="405"></a></p>
 <div class="exercise callout callout-style-simple callout-note">
 <div class="callout-body d-flex">
 <div class="callout-icon-container">
