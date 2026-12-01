@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>11.2.2 Snapping tools – Learning Path QGIS</title>
+<title>9.2.2 Snapping tools – Learning Path QGIS</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -157,7 +157,7 @@ document.addEventListener("DOMContentLoaded", function () {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../data-creation/data-creation-intro.html">11 Vectorising</a></li><li class="breadcrumb-item"><a href="../data-creation/vectorising.html">11.2 Manual vectorising</a></li><li class="breadcrumb-item"><a href="../data-creation/vectorising-snapping.html">11.2.2 Snapping tools</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../data-creation/data-creation-intro.html">9 Vectorising</a></li><li class="breadcrumb-item"><a href="../data-creation/vectorising.html">9.2 Manual vectorising</a></li><li class="breadcrumb-item"><a href="../data-creation/vectorising-snapping.html">9.2.2 Snapping tools</a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -643,7 +643,7 @@ document.addEventListener("DOMContentLoaded", function () {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-15" role="navigation" aria-expanded="true">
- <span class="menu-text">8 Querying data</span></a>
+ <span class="menu-text">8 Georeferencing</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-15" role="navigation" aria-expanded="true" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -651,302 +651,76 @@ document.addEventListener("DOMContentLoaded", function () {
       <ul id="quarto-sidebar-section-15" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../querying/querying-intro.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">8.1 Querying data: introduction</span></a>
-  </div>
-</li>
-          <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-16" role="navigation" aria-expanded="false">
- <span class="menu-text">8.2 Selections</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-16" role="navigation" aria-expanded="false" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-16" class="collapse list-unstyled sidebar-section depth2 ">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../querying/selecting-features.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">8.2.1 Selecting features</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../querying/automated-selections.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">8.2.2 Automated selections &amp; extractions</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-          <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-17" role="navigation" aria-expanded="false">
- <span class="menu-text">8.3 Filtering</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-17" role="navigation" aria-expanded="false" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-17" class="collapse list-unstyled sidebar-section depth2 ">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../querying/filtering-attribute-table.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">8.3.1 Filtering the attribute table</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../querying/layer-filter.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">8.3.2 Filtering a layer as a whole</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-          <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-18" role="navigation" aria-expanded="false">
- <span class="menu-text">8.4 Vector statistics</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-18" role="navigation" aria-expanded="false" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-18" class="collapse list-unstyled sidebar-section depth2 ">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../querying/statistical-queries.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">8.4.1 Attribute-based statistics</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../querying/geometry-statistics.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">8.4.2 Location-based statistics</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../querying/raster-statistics.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">8.5 Raster statistics</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../querying/interactive-querying.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">8.6 Interactive</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-19" role="navigation" aria-expanded="true">
- <span class="menu-text">9 Expressions</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-19" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-19" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../expressions/expressions-intro.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">9.1 Expressions in QGIS</span></a>
-  </div>
-</li>
-          <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-20" role="navigation" aria-expanded="false">
- <span class="menu-text">9.2 Querying and calculating</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-20" role="navigation" aria-expanded="false" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-20" class="collapse list-unstyled sidebar-section depth2 ">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../expressions/building-expressions.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">9.2.1 Querying</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../expressions/field-calculator.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">9.2.2 Calculating</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-          <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-21" role="navigation" aria-expanded="false">
- <span class="menu-text">9.3 Fields and values</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-21" role="navigation" aria-expanded="false" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-21" class="collapse list-unstyled sidebar-section depth2 ">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../expressions/numeric-fields.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">9.3.1 Numeric fields</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../expressions/text-fields.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">9.3.2 Text fields</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../expressions/empty-values.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">9.3.3 NULL values</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../expressions/functions.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">9.3.4 Text and math functions</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../expressions/logical-operators.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">9.4 Logical operators</span></a>
-  </div>
-</li>
-          <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-22" role="navigation" aria-expanded="false">
- <span class="menu-text">9.5 Geometric properties</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-22" role="navigation" aria-expanded="false" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-22" class="collapse list-unstyled sidebar-section depth2 ">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../expressions/geometric-properties.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">9.5.1 Using a geometry in expressions</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../expressions/geometric-functions.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">9.5.2 Geometric functions</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../expressions/units.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">9.5.3 Units of measurement</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../expressions/specific-layers-features.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">9.6 Other layers and features</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../expressions/rule-based-styling.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">9.7 Labelling and styling with expressions</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../expressions/interactive-expressions.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">9.8 Interactive</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-23" role="navigation" aria-expanded="true">
- <span class="menu-text">10 Georeferencing</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-23" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-23" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
   <a href="../georeferencing/georeferencing-intro.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">10.1 Georeferencer</span></a>
+ <span class="menu-text">8.1 Georeferencer</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../georeferencing/assigning-coordinates.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">10.2 Ground control points</span></a>
+ <span class="menu-text">8.2 Ground control points</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../georeferencing/deviations.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">10.3 Transformation types</span></a>
+ <span class="menu-text">8.3 Transformation types</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../georeferencing/transformation-settings.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">10.4 Running the georeferencing</span></a>
+ <span class="menu-text">8.4 Running the georeferencing</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../georeferencing/interactive-georeferencing.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">10.5 Interactive</span></a>
+ <span class="menu-text">8.5 Interactive</span></a>
   </div>
 </li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-24" role="navigation" aria-expanded="true">
- <span class="menu-text">11 Vectorising</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-24" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-16" role="navigation" aria-expanded="true">
+ <span class="menu-text">9 Vectorising</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-16" role="navigation" aria-expanded="true" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-24" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-16" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../data-creation/data-creation-intro.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">11.1 Vectorising: introduction</span></a>
+ <span class="menu-text">9.1 Vectorising: introduction</span></a>
   </div>
 </li>
           <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-25" role="navigation" aria-expanded="true">
- <span class="menu-text">11.2 Manual vectorising</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-25" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-17" role="navigation" aria-expanded="true">
+ <span class="menu-text">9.2 Manual vectorising</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-17" role="navigation" aria-expanded="true" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-25" class="collapse list-unstyled sidebar-section depth2 show">  
+      <ul id="quarto-sidebar-section-17" class="collapse list-unstyled sidebar-section depth2 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../data-creation/vectorising.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">11.2.1 Digitizing basics</span></a>
+ <span class="menu-text">9.2.1 Digitizing basics</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../data-creation/vectorising-snapping.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">11.2.2 Snapping tools</span></a>
+ <span class="menu-text">9.2.2 Snapping tools</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../data-creation/vectorising-advanced.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">11.2.3 Advanced digitizing</span></a>
+ <span class="menu-text">9.2.3 Advanced digitizing</span></a>
   </div>
 </li>
       </ul>
@@ -954,13 +728,239 @@ document.addEventListener("DOMContentLoaded", function () {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../data-creation/vectorising-automatic.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">11.3 Automatic vectorising</span></a>
+ <span class="menu-text">9.3 Automatic vectorising</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../data-creation/interactive-data-creation.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">11.4 Interactive</span></a>
+ <span class="menu-text">9.4 Interactive</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-18" role="navigation" aria-expanded="true">
+ <span class="menu-text">10 Querying data</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-18" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-18" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../querying/querying-intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">10.1 Querying data: introduction</span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-19" role="navigation" aria-expanded="false">
+ <span class="menu-text">10.2 Selections</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-19" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-19" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../querying/selecting-features.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">10.2.1 Selecting features</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../querying/automated-selections.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">10.2.2 Automated selections &amp; extractions</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-20" role="navigation" aria-expanded="false">
+ <span class="menu-text">10.3 Filtering</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-20" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-20" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../querying/filtering-attribute-table.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">10.3.1 Filtering the attribute table</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../querying/layer-filter.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">10.3.2 Filtering a layer as a whole</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-21" role="navigation" aria-expanded="false">
+ <span class="menu-text">10.4 Vector statistics</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-21" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-21" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../querying/statistical-queries.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">10.4.1 Attribute-based statistics</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../querying/geometry-statistics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">10.4.2 Location-based statistics</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../querying/raster-statistics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">10.5 Raster statistics</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../querying/interactive-querying.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">10.6 Interactive</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-22" role="navigation" aria-expanded="true">
+ <span class="menu-text">11 Expressions</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-22" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-22" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../expressions/expressions-intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">11.1 Expressions in QGIS</span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-23" role="navigation" aria-expanded="false">
+ <span class="menu-text">11.2 Querying and calculating</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-23" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-23" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../expressions/building-expressions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">11.2.1 Querying</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../expressions/field-calculator.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">11.2.2 Calculating</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-24" role="navigation" aria-expanded="false">
+ <span class="menu-text">11.3 Fields and values</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-24" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-24" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../expressions/numeric-fields.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">11.3.1 Numeric fields</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../expressions/text-fields.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">11.3.2 Text fields</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../expressions/empty-values.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">11.3.3 NULL values</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../expressions/functions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">11.3.4 Text and math functions</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../expressions/logical-operators.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">11.4 Logical operators</span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-25" role="navigation" aria-expanded="false">
+ <span class="menu-text">11.5 Geometric properties</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-25" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-25" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../expressions/geometric-properties.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">11.5.1 Using a geometry in expressions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../expressions/geometric-functions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">11.5.2 Geometric functions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../expressions/units.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">11.5.3 Units of measurement</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../expressions/specific-layers-features.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">11.6 Other layers and features</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../expressions/rule-based-styling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">11.7 Labelling and styling with expressions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../expressions/interactive-expressions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">11.8 Interactive</span></a>
   </div>
 </li>
       </ul>
@@ -1023,35 +1023,12 @@ document.addEventListener("DOMContentLoaded", function () {
           <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-29" role="navigation" aria-expanded="false">
- <span class="menu-text">Exercise 3: Beguinages in the Low Countries</span></a>
+ <span class="menu-text">Exercise 3: Historical city plans of Ghent</span></a>
           <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-29" role="navigation" aria-expanded="false" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
       <ul id="quarto-sidebar-section-29" class="collapse list-unstyled sidebar-section depth2 ">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../exercises/exercise-beguinages.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Exercise</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../exercises/solution-beguinages.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Solution</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-          <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-30" role="navigation" aria-expanded="false">
- <span class="menu-text">Exercise 4: Historical city plans of Ghent</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-30" role="navigation" aria-expanded="false" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-30" class="collapse list-unstyled sidebar-section depth2 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../exercises/exercise-ghent-georeferencing.html" class="sidebar-item-text sidebar-link">
@@ -1068,13 +1045,13 @@ document.addEventListener("DOMContentLoaded", function () {
   </li>
           <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-31" role="navigation" aria-expanded="false">
- <span class="menu-text">Exercise 5: The Spanish Castle in Ghent</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-31" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-30" role="navigation" aria-expanded="false">
+ <span class="menu-text">Exercise 4: The Spanish Castle in Ghent</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-30" role="navigation" aria-expanded="false" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-31" class="collapse list-unstyled sidebar-section depth2 ">  
+      <ul id="quarto-sidebar-section-30" class="collapse list-unstyled sidebar-section depth2 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../exercises/exercise-spanish-castle.html" class="sidebar-item-text sidebar-link">
@@ -1084,6 +1061,29 @@ document.addEventListener("DOMContentLoaded", function () {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../exercises/solution-spanish-castle.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Solution</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-31" role="navigation" aria-expanded="false">
+ <span class="menu-text">Exercise 5: Beguinages in the Low Countries</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-31" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-31" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/exercise-beguinages.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercise</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/solution-beguinages.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Solution</span></a>
   </div>
 </li>
@@ -1145,9 +1145,9 @@ document.addEventListener("DOMContentLoaded", function () {
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../data-creation/data-creation-intro.html">11 Vectorising</a></li><li class="breadcrumb-item"><a href="../data-creation/vectorising.html">11.2 Manual vectorising</a></li><li class="breadcrumb-item"><a href="../data-creation/vectorising-snapping.html">11.2.2 Snapping tools</a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../data-creation/data-creation-intro.html">9 Vectorising</a></li><li class="breadcrumb-item"><a href="../data-creation/vectorising.html">9.2 Manual vectorising</a></li><li class="breadcrumb-item"><a href="../data-creation/vectorising-snapping.html">9.2.2 Snapping tools</a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title">11.2.2 Snapping tools</h1>
+<h1 class="title">9.2.2 Snapping tools</h1>
 </div>
 
 
@@ -1184,18 +1184,18 @@ document.addEventListener("DOMContentLoaded", function () {
 <p>This is where <em>snapping</em> comes in. When you move your cursor close to another feature while vectorising, QGIS can pull it exactly onto that feature (or, for polygons, onto its boundary). That is snapping.</p>
 <p>To enable snapping, click the magnet icon on the <em>Snapping Toolbar</em>. If you do not see this toolbar, enable it via <span class="menu-path"><em>View ▸ Toolbars ▸ Snapping Toolbar</em></span>.</p>
 <p><a href="../images-v4/data-creation/snapping-main.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4"><img src="../images-v4/data-creation/snapping-main.png" class="img-fluid"></a></p>
-<p>QGIS lets you configure snapping very precisely. The <em>Advanced Configuration</em> provides the clearest overview (<span class="ref">1</span>). Open it from the drop-down menu next to the magnet by clicking <em>Edit advanced configuration</em>, or open the same settings window via <span class="menu-path"><em>Project ▸ Snapping Options…</em></span>. There you can set the snapping independently for each layer:</p>
+<p>QGIS lets you configure snapping very precisely. The <em>Advanced Configuration</em> provides the clearest overview (<span class="ref">A</span>). Open it from the drop-down menu next to the magnet by clicking <em>Edit advanced configuration</em>, or open the same settings window via <span class="menu-path"><em>Project ▸ Snapping Options…</em></span>. There you can set the snapping independently for each layer:</p>
 <ul>
-<li>Enable or disable snapping for each individual layer using the checkboxes (<span class="ref">2</span>).</li>
-<li>Choose what to snap to on that layer (<span class="ref">3</span>). This is particularly relevant for lines and polygons. By default, QGIS only snaps to vertices. You can change this setting to also snap to the segments between them for example.</li>
-<li>Set the <em>Tolerance</em> and its <em>Units</em> (<span class="ref">4</span>). These determine how close the cursor must come to a feature before QGIS pulls it onto that feature. In the example below, the tolerance is set to 12 pixels for each layer.</li>
+<li>Enable or disable snapping for each individual layer using the checkboxes (<span class="ref">B</span>).</li>
+<li>Choose what to snap to on that layer (<span class="ref">C</span>). This is particularly relevant for lines and polygons. By default, QGIS only snaps to vertices. You can change this setting to also snap to the segments between them for example.</li>
+<li>Set the <em>Tolerance</em> and its <em>Units</em> (<span class="ref">D</span>). These determine how close the cursor must come to a feature before QGIS pulls it onto that feature. In the example below, the tolerance is set to 12 pixels for each layer.</li>
 </ul>
 <p><a href="../images-v4/data-creation/snapping-settings.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5"><img src="../images-v4/data-creation/snapping-settings.png" class="img-fluid"></a></p>
 </section>
 <section id="avoid-overlap" class="level2">
 <h2 class="anchored" data-anchor-id="avoid-overlap">Avoid overlap</h2>
 <p>If you want to draw a polygon next to an existing one, snapping alone still requires you to click every vertex along the shared boundary to make the two polygons fit together. You can make this much easier by changing one setting in the <em>Advanced Configuration</em>. With <em>Avoid Overlap</em> enabled for the appropriate layer(s), you simply draw over the neighbouring polygon, and QGIS removes the overlapping part when you finish. The new polygon then fits exactly against the existing one.</p>
-<p>To enable it, tick <em>Avoid Overlap</em> for the layer in the <em>Project Snapping Settings</em> (<span class="ref">5</span>). This only works if <strong>the overlap drop-down (<span class="ref">6</span>) is set to <em>Follow Advanced Configuration</em></strong>. This is not the default setting, so make sure to change it.</p>
+<p>To enable it, tick <em>Avoid Overlap</em> for the layer in the <em>Project Snapping Settings</em> (<span class="ref">E</span>). This only works if <strong>the overlap drop-down (<span class="ref">F</span>) is set to <em>Follow Advanced Configuration</em></strong>. This is not the default setting, so make sure to change it.</p>
 <p><a href="../images-v4/data-creation/snapping-avoid.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6"><img src="../images-v4/data-creation/snapping-avoid.png" class="img-fluid"></a></p>
 </section>
 <section id="tracing" class="level2">
@@ -1652,13 +1652,13 @@ document.addEventListener("DOMContentLoaded", function () {
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="../data-creation/vectorising.html" class="pagination-link" aria-label="11.2.1 Digitizing basics">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">11.2.1 Digitizing basics</span>
+      <a href="../data-creation/vectorising.html" class="pagination-link" aria-label="9.2.1 Digitizing basics">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">9.2.1 Digitizing basics</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../data-creation/vectorising-advanced.html" class="pagination-link" aria-label="11.2.3 Advanced digitizing">
-        <span class="nav-page-text">11.2.3 Advanced digitizing</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../data-creation/vectorising-advanced.html" class="pagination-link" aria-label="9.2.3 Advanced digitizing">
+        <span class="nav-page-text">9.2.3 Advanced digitizing</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
