@@ -3918,5 +3918,359 @@
       "10.4 Vector statistics",
       "10.4.2 Location-based statistics"
     ]
+  },
+  {
+    "objectID": "geoprocessing/processing-intro.html",
+    "href": "geoprocessing/processing-intro.html",
+    "title": "12.1 Geoprocessing: introduction",
+    "section": "",
+    "text": "In previous chapters, you used the Processing Toolbox to transform a layer’s coordinates (chapter 5), modify its attribute table (chapter 7), and enrich it through attribute or spatial relationships (chapters 7 and 10). You also saw several tools to query your data (chapters 10 and 11).\nThis chapter introduces tools for geoprocessing. These process one or more existing input layers into a new output layer that, for vector data, usually has new or modified geometries. For raster data, the result has a different extent or new cell values. In the Processing Toolbox, these tools are organised in groups, often around specific themes. Vector and raster data usually get separate groups. Here we follow this division:\n\nVector data (12.2): tools that combine, clip, buffer, convert or repair geometries.\nRaster data (12.3): tools that merge and clip rasters, calculate new cell values, or interpolate point data into a raster.\n\nThe following pages introduce a selection of widely used tools through practical examples. Most examples explore the relationship between the late medieval principalities of the Low Countries (c. 1250–1500) and their natural environment.\nThis selection is not exhaustive, but by learning the terminology for common operations, you will be able to find these and related tools in the Processing Toolbox (A). When working on your own projects, don’t hesitate to try other tools that seem useful. The tool dialog provides a brief description (C) and helps you set the parameters through a clear form (B).",
+    "crumbs": [
+      "12 Geoprocessing tools",
+      "12.1 Geoprocessing: introduction"
+    ]
+  },
+  {
+    "objectID": "geoprocessing/vector-processing.html",
+    "href": "geoprocessing/vector-processing.html",
+    "title": "12.2.1 Merging and dissolving",
+    "section": "",
+    "text": "With Merge vector layers you can combine several layers into one. The tool takes all features of the original layers and stores them together in a new layer. All input layers must have the same geometry type. For example, you cannot merge line and polygon layers.\nBy applying Merge vector layers this is what happens to the input geometries and attributes:\n\nGeometries: all input geometries keep their original shape and position. If the input layers contain features with identical or overlapping geometries, all are retained in the output. Merge does not remove duplicates or dissolve overlapping geometries.\nAttributes: all original attribute values are retained. The output layer contains all the fields from all input layers. If multiple input tables have a field with the same name, these are merged into a single field in the output table. Fields that appear in only one input table are also included, with a NULL value for the features from the other layers.\n\nFor example, the Historical Atlas of the Low Countries (HALC) contains a reconstruction of the landscape around 1500, including rivers navigable by larger vessels (layer rivers_halc, dark blue). We want to add rivers of local importance that are not shown in the HALC, using data downloaded from OpenStreetMap (layer rivers_osm, orange).\nInput\n  Input layers and toolGeometriesAttribute tables\n  \n  The input layers and Merge vector layers in the Processing Toolbox, under Vector general\n  rivers_halc (dark blue) and rivers_osm (orange). © OpenStreetMap contributors\n  10 + 15 features. Both layers have a field name. In addition, rivers_halc has landscape and rivers_osm has osm_id\n\nOutput\n  SettingsOutput: geometriesOutput: attribute table\n  Merge\n  Both layers ticked via the … button next to Input layers. Destination CRS left empty: QGIS reprojects all layers to the CRS of the first input layer\n  One new layer Merged: all features, unchanged\n  25 features (10 + 15), sorted on name; landscape and osm_id NULL for the other layer\n\n\n\n\n\n\n\nSometimes you still have to clean your data after a merge. For example, in our input datasets the HALC shows the Scheldt only as far as it was navigable for larger vessels, up to Ghent. Because we want to show the full Scheldt, our OpenStreetMap download contains the Scheldt as well, as a whole river. The part up to Ghent is therefore in both input layers. Merge vector layers does not check whether features overlap, so the merged layer contains that part twice. In the attribute table sorted on name, you see two rows Schelde, one from each layer. Don’t forget to remove such duplicate geometries (or parts of them).",
+    "crumbs": [
+      "12 Geoprocessing tools",
+      "12.2 Geoprocessing vectors",
+      "12.2.1 Merging and dissolving"
+    ]
+  },
+  {
+    "objectID": "geoprocessing/vector-processing.html#merge",
+    "href": "geoprocessing/vector-processing.html#merge",
+    "title": "12.2.1 Merging and dissolving",
+    "section": "",
+    "text": "With Merge vector layers you can combine several layers into one. The tool takes all features of the original layers and stores them together in a new layer. All input layers must have the same geometry type. For example, you cannot merge line and polygon layers.\nBy applying Merge vector layers this is what happens to the input geometries and attributes:\n\nGeometries: all input geometries keep their original shape and position. If the input layers contain features with identical or overlapping geometries, all are retained in the output. Merge does not remove duplicates or dissolve overlapping geometries.\nAttributes: all original attribute values are retained. The output layer contains all the fields from all input layers. If multiple input tables have a field with the same name, these are merged into a single field in the output table. Fields that appear in only one input table are also included, with a NULL value for the features from the other layers.\n\nFor example, the Historical Atlas of the Low Countries (HALC) contains a reconstruction of the landscape around 1500, including rivers navigable by larger vessels (layer rivers_halc, dark blue). We want to add rivers of local importance that are not shown in the HALC, using data downloaded from OpenStreetMap (layer rivers_osm, orange).\nInput\n  Input layers and toolGeometriesAttribute tables\n  \n  The input layers and Merge vector layers in the Processing Toolbox, under Vector general\n  rivers_halc (dark blue) and rivers_osm (orange). © OpenStreetMap contributors\n  10 + 15 features. Both layers have a field name. In addition, rivers_halc has landscape and rivers_osm has osm_id\n\nOutput\n  SettingsOutput: geometriesOutput: attribute table\n  Merge\n  Both layers ticked via the … button next to Input layers. Destination CRS left empty: QGIS reprojects all layers to the CRS of the first input layer\n  One new layer Merged: all features, unchanged\n  25 features (10 + 15), sorted on name; landscape and osm_id NULL for the other layer\n\n\n\n\n\n\n\nSometimes you still have to clean your data after a merge. For example, in our input datasets the HALC shows the Scheldt only as far as it was navigable for larger vessels, up to Ghent. Because we want to show the full Scheldt, our OpenStreetMap download contains the Scheldt as well, as a whole river. The part up to Ghent is therefore in both input layers. Merge vector layers does not check whether features overlap, so the merged layer contains that part twice. In the attribute table sorted on name, you see two rows Schelde, one from each layer. Don’t forget to remove such duplicate geometries (or parts of them).",
+    "crumbs": [
+      "12 Geoprocessing tools",
+      "12.2 Geoprocessing vectors",
+      "12.2.1 Merging and dissolving"
+    ]
+  },
+  {
+    "objectID": "geoprocessing/vector-processing.html#dissolve",
+    "href": "geoprocessing/vector-processing.html#dissolve",
+    "title": "12.2.1 Merging and dissolving",
+    "section": "Dissolve",
+    "text": "Dissolve\nWith Dissolve you can combine features within one layer into new features. The impact on the data:\n\nGeometries: the geometries of the dissolved features are fused into one. For example, adjoining polygons form a new shape along their outer boundaries, and the boundaries between them disappear. Features that do not touch become separate parts of one multipart feature.\nAttributes: when the tool combines several features into one new feature, it retains the attribute values of the first of those input features that it processes. The attributes of the other features are discarded. Be careful: after dissolving these attributes seem to describe the dissolved feature, but they were copied literally from one of its parts. This results in a mismatch between what is described by the attribute values on the one hand and the geometries on the other hand. For example, a name that applied to only one part suddenly labels a whole combined feature. Of course, this also applies to calculated values, such as an area: a field with the area of the original feature is copied as it is, without being recalculated for the new geometry.\n\nThe Dissolve tool lets you group features by one or more attribute fields (Dissolve field(s)). Features with the same value in the selected field(s) are dissolved together. If you leave this option empty, all features are dissolved into a single output feature.\nFor example, the HALC maps the local units of the County of Flanders around 1500. The attribute field subdivision records the castellany or meso-level subdivision to which each unit was assigned. If we dissolve the units by this field, QGIS creates one feature for each distinct value in that field. Otherwise we get a single multipolygon of the county as a whole.\nInput\n  Input layers and toolGeometriesAttribute table\n  \n  The input layer and Dissolve in the Processing Toolbox, under Vector geometry\n  The local units of the County of Flanders\n  1 272 local units, each with its castellany in subdivision\n\nOutput\n  SettingsOutput: geometriesOutput: attribute table\n  No dissolve field\n  Dissolve field(s) left empty\n  One feature: the County of Flanders\n  1 feature, with the values of one local unit\n  subdivision\n  Dissolve field(s) set to the attribute field subdivision. Adapt it by clicking the … button next to it\n  One feature per castellany\n  25 features: one per value of subdivision, including combinations such as \"Aalst / Dendermonde\" and the towns grouped under \"Towns\"\n\n\n\n\n\n\n\nMake sure to clean your attribute fields after dissolving. As a general rule, only the Dissolve field(s) and fields with an overarching category can stay. Delete the other fields, for example (a local unit’s) NAME after dissolving the local units into castellanies.",
+    "crumbs": [
+      "12 Geoprocessing tools",
+      "12.2 Geoprocessing vectors",
+      "12.2.1 Merging and dissolving"
+    ]
+  },
+  {
+    "objectID": "geoprocessing/vector-processing-overlay.html",
+    "href": "geoprocessing/vector-processing-overlay.html",
+    "title": "12.2.2 Overlay operations",
+    "section": "",
+    "text": "Overlay tools combine two layers that overlap spatially: an input layer and an overlay layer. They use the geometries of both to determine which parts of the input and overlay features are kept in the output. Depending on the tool, the output contains the overlapping parts, the non-overlapping parts, or both. The table below shows which parts each tool keeps.\nFor example, we are interested in how the islands and land areas of the County of Zeeland changed between 1250 and 1500. In that period, storm floods swallowed land in this region, while elsewhere new land formed or was embanked. We start from the situation in 1500 and look back, so the input layer is always County of Zeeland 1500 and the overlay layer County of Zeeland 1250.\nInput\n  Input layers and toolsGeometriesAttribute tables\n  \n  The input layers and the group Vector overlay in the Processing Toolbox\n  County of Zeeland 1500 (purple, semi-transparent) on top of County of Zeeland 1250 (orange). Background 1500 shows the other land around 1500\n  One feature per landscape type in each layer (fields landscape_1500 and landscape_1250)\n\nOutput\n  SettingsOutput: geometriesOutput: attribute table\n  Clip\n  Input layer County of Zeeland 1500, Overlay layer County of Zeeland 1250\n  The land of 1500 that already existed in 1250 (green). The dashed line is the outline of the land in 1500\n  4 features, with the landscape in 1500 only\n  Keeps the parts of the input layer that overlap with the overlay layer. The outline of the overlay is used as a kind of cookie cutter. The overlay is treated as a single dissolved shape: the boundaries between its individual features do not divide the input features. The output only contains features from the input layer, with their geometries reduced to the overlapping part and their original attributes.\n  Intersection\n  The same input and overlay layer as for Clip\n  The same area as Clip, but divided along the boundaries of both layers: each colour is a separate feature\n  12 features, with the landscape in 1500 and in 1250: some salt marshes of 1250 were embanked by 1500\n  Like Clip, this tool keeps only the overlapping parts. Unlike Clip, it treats input and overlay in the same way: the boundaries of features on both sides are taken into account. Every overlapping combination of an input feature and an overlay feature becomes a separate output feature. Consequently, each output feature gets the combination of the attributes of both: the attribute table contains the fields of both layers.\n  Union\n  The same input and overlay layer as for Clip\n  All land of both years, divided along all boundaries. Purple: only in 1500, orange: only in 1250, other colours: in both years (the same features as in Intersection)\n  21 features; NULL where the land existed in only one of the two years\n  Like Intersection, this tool takes into account the boundaries of all features in both layers. However, it also keeps the parts that do not overlap. Every area that is covered by one of the two input layers is therefore also covered in the output. As with Intersection, the attribute table contains the fields of both layers. For a part that comes from only one of them, the fields of the other are NULL.\n  Difference\n  The same input and overlay layer as for Clip\n  The land of 1500 that did not yet exist in 1250 (purple)\n  4 features, with the landscape in 1500 only\n  Keeps the parts of the input layer that lie outside the overlay. The attribute table contains only the fields of the input layer.\n  Symmetrical difference\n  The same input and overlay layer as for Clip\n  The land that existed in only one of the two years (purple: new, orange: lost)\n  9 features of new and lost land\n  Keeps the parts of both layers that do not overlap. As with Union, the attribute table contains the fields of both layers. For a part that comes from only one of them, the fields of the other are NULL.",
+    "crumbs": [
+      "12 Geoprocessing tools",
+      "12.2 Geoprocessing vectors",
+      "12.2.2 Overlay operations"
+    ]
+  },
+  {
+    "objectID": "geoprocessing/vector-processing-overlay.html#overlay-tools",
+    "href": "geoprocessing/vector-processing-overlay.html#overlay-tools",
+    "title": "12.2.2 Overlay operations",
+    "section": "",
+    "text": "Overlay tools combine two layers that overlap spatially: an input layer and an overlay layer. They use the geometries of both to determine which parts of the input and overlay features are kept in the output. Depending on the tool, the output contains the overlapping parts, the non-overlapping parts, or both. The table below shows which parts each tool keeps.\nFor example, we are interested in how the islands and land areas of the County of Zeeland changed between 1250 and 1500. In that period, storm floods swallowed land in this region, while elsewhere new land formed or was embanked. We start from the situation in 1500 and look back, so the input layer is always County of Zeeland 1500 and the overlay layer County of Zeeland 1250.\nInput\n  Input layers and toolsGeometriesAttribute tables\n  \n  The input layers and the group Vector overlay in the Processing Toolbox\n  County of Zeeland 1500 (purple, semi-transparent) on top of County of Zeeland 1250 (orange). Background 1500 shows the other land around 1500\n  One feature per landscape type in each layer (fields landscape_1500 and landscape_1250)\n\nOutput\n  SettingsOutput: geometriesOutput: attribute table\n  Clip\n  Input layer County of Zeeland 1500, Overlay layer County of Zeeland 1250\n  The land of 1500 that already existed in 1250 (green). The dashed line is the outline of the land in 1500\n  4 features, with the landscape in 1500 only\n  Keeps the parts of the input layer that overlap with the overlay layer. The outline of the overlay is used as a kind of cookie cutter. The overlay is treated as a single dissolved shape: the boundaries between its individual features do not divide the input features. The output only contains features from the input layer, with their geometries reduced to the overlapping part and their original attributes.\n  Intersection\n  The same input and overlay layer as for Clip\n  The same area as Clip, but divided along the boundaries of both layers: each colour is a separate feature\n  12 features, with the landscape in 1500 and in 1250: some salt marshes of 1250 were embanked by 1500\n  Like Clip, this tool keeps only the overlapping parts. Unlike Clip, it treats input and overlay in the same way: the boundaries of features on both sides are taken into account. Every overlapping combination of an input feature and an overlay feature becomes a separate output feature. Consequently, each output feature gets the combination of the attributes of both: the attribute table contains the fields of both layers.\n  Union\n  The same input and overlay layer as for Clip\n  All land of both years, divided along all boundaries. Purple: only in 1500, orange: only in 1250, other colours: in both years (the same features as in Intersection)\n  21 features; NULL where the land existed in only one of the two years\n  Like Intersection, this tool takes into account the boundaries of all features in both layers. However, it also keeps the parts that do not overlap. Every area that is covered by one of the two input layers is therefore also covered in the output. As with Intersection, the attribute table contains the fields of both layers. For a part that comes from only one of them, the fields of the other are NULL.\n  Difference\n  The same input and overlay layer as for Clip\n  The land of 1500 that did not yet exist in 1250 (purple)\n  4 features, with the landscape in 1500 only\n  Keeps the parts of the input layer that lie outside the overlay. The attribute table contains only the fields of the input layer.\n  Symmetrical difference\n  The same input and overlay layer as for Clip\n  The land that existed in only one of the two years (purple: new, orange: lost)\n  9 features of new and lost land\n  Keeps the parts of both layers that do not overlap. As with Union, the attribute table contains the fields of both layers. For a part that comes from only one of them, the fields of the other are NULL.",
+    "crumbs": [
+      "12 Geoprocessing tools",
+      "12.2 Geoprocessing vectors",
+      "12.2.2 Overlay operations"
+    ]
+  },
+  {
+    "objectID": "geoprocessing/vector-processing-overlay.html#split-with-lines",
+    "href": "geoprocessing/vector-processing-overlay.html#split-with-lines",
+    "title": "12.2.2 Overlay operations",
+    "section": "Split with lines",
+    "text": "Split with lines\nWith Split with lines you can cut the features of an input layer along the lines of a second layer, the split layer. Each resulting piece becomes a separate feature and retains the attributes of the original feature.\nFor example, the layer County of Flanders contains the county around 1500 as one polygon. We want to isolate the Land of Aalst, on the right bank of the Scheldt, as a study area. So we split the county along the Scheldt (layer Schelde).\nInput\n  Input layers and toolGeometriesAttribute table\n  \n  The input layers and Split with lines in the Processing Toolbox, in the group Vector overlay\n  County of Flanders and Schelde\n  1 feature\n\nOutput\n  SettingsOutput: geometriesOutput: attribute table\n  Split with lines\n  Input layer County of Flanders, Split layer Schelde\n  The part of the county on the right bank of the Scheldt (pink), known as the Land of Aalst\n  109 features, each retaining the attributes of the original county polygon. The Scheldt splits the parts it crosses, and all other parts of the multipart polygon become separate features too\n\nThe palaeogeographic maps come from P. Vos, M. van der Meulen, H. Weerts and J. Bazelmans, Atlas van Nederland in het Holoceen, Amsterdam, Prometheus, 2018 (TNO, Deltares, Rijksdienst voor het Cultureel Erfgoed), data.overheid.nl. The County of Zeeland and the County of Flanders around 1500: Historical Atlas of the Low Countries (HALC).\n\n\n\n\n\n\nTry it yourself: Overlay operations",
+    "crumbs": [
+      "12 Geoprocessing tools",
+      "12.2 Geoprocessing vectors",
+      "12.2.2 Overlay operations"
+    ]
+  },
+  {
+    "objectID": "geoprocessing/vector-processing-buffers.html",
+    "href": "geoprocessing/vector-processing-buffers.html",
+    "title": "12.2.3 Buffers",
+    "section": "",
+    "text": "With Buffer you can create an area reaching up to a set distance away from the features of an input layer: a circle around a point, a corridor around a line, or a wider outline around a polygon. Think of it as a perimeter around the features, which then gets filled. The features themselves are therefore included: a buffer is not a ring around them.\n\nGeometries: the result is always a polygon layer, by default with one buffer per input feature.\nAttributes: each buffer inherits all attributes of the input feature.\n\n\nThe Buffer window requires some configuration. Most of the settings can be left to the default. Here we point out three of the main settings that you want to set:\n\nBuffer distance: the main property to be set. This is the radius of the buffer. You can set this distance in two ways:\n\nyou set a fixed distance (default)\nyou can calculate for each feature its own distance, for example based on the values in an attribute field. You do this by entering an expression. Click the Data defined override button (1) and choose Edit… in the menu.\n\nSegments: with this setting you determine how round the buffer is. QGIS builds a buffer per quarter circle: Segments sets into how many pieces each quarter circle is divided. The default is 5, which gives a circle with 20 sides. If you want smoother buffers, enter a higher value here.\nDissolve result: if you tick it, overlapping buffers are merged into one feature. The merged feature keeps the attribute values of one of the original features, just like Dissolve.\n\nBelow we demonstrate both the fixed and the calculated distance on a layer of 15th-century towns in the Duchy of Guelders (towns_15th_century), with the estimated number of inhabitants in the field inhabitants.\n\nInput\n  Input layers and toolGeometriesAttribute table\n  \n  The input layer and Buffer in the Processing Toolbox, under Vector geometry\n  towns_15th_century: the towns of the Duchy of Guelders\n  16 towns, sorted on inhabitants\n\nOutput\n  SettingsOutput: geometriesOutput: attribute table\n  Fixed distance\n  Distance 5 000 metres\n  One buffer of 5 km around every town\n  16 features, with the attributes of their town\n  You type one value under Distance, here 5 000 metres around every town. We did not tick Dissolve result, so every input feature gets its own buffer: the buffers can (and do) partly overlap.\n  Calculated distance\n  (1) Data defined override, (2) Edit…, (3) the expression; under Preview the result for Nijmegen\n  The area of each buffer: inhabitants × 1.25 ha. Nijmegen (7 000 inhabitants) gets a radius of 5.3 km, Wageningen (700 inhabitants) one of 1.7 km\n  16 features, with the attributes of their town\n  Here we want the area of each buffer to reflect the land a town needed to live on. Around 1500, one person needed an estimated 1.25 global hectares: the productive area that supplied food, fuel and materials for one person (a global hectare is an average productive hectare, so this is an approximation). The area of each buffer is therefore the number of inhabitants × 1.25 ha (12 500 m²). Because the area of a circle is π × radius², the radius is √(area / π). As distance, you therefore enter the expression sqrt(\"inhabitants\" * 12500 / pi()) (3).",
+    "crumbs": [
+      "12 Geoprocessing tools",
+      "12.2 Geoprocessing vectors",
+      "12.2.3 Buffers"
+    ]
+  },
+  {
+    "objectID": "geoprocessing/vector-processing-buffers.html#buffer",
+    "href": "geoprocessing/vector-processing-buffers.html#buffer",
+    "title": "12.2.3 Buffers",
+    "section": "",
+    "text": "With Buffer you can create an area reaching up to a set distance away from the features of an input layer: a circle around a point, a corridor around a line, or a wider outline around a polygon. Think of it as a perimeter around the features, which then gets filled. The features themselves are therefore included: a buffer is not a ring around them.\n\nGeometries: the result is always a polygon layer, by default with one buffer per input feature.\nAttributes: each buffer inherits all attributes of the input feature.\n\n\nThe Buffer window requires some configuration. Most of the settings can be left to the default. Here we point out three of the main settings that you want to set:\n\nBuffer distance: the main property to be set. This is the radius of the buffer. You can set this distance in two ways:\n\nyou set a fixed distance (default)\nyou can calculate for each feature its own distance, for example based on the values in an attribute field. You do this by entering an expression. Click the Data defined override button (1) and choose Edit… in the menu.\n\nSegments: with this setting you determine how round the buffer is. QGIS builds a buffer per quarter circle: Segments sets into how many pieces each quarter circle is divided. The default is 5, which gives a circle with 20 sides. If you want smoother buffers, enter a higher value here.\nDissolve result: if you tick it, overlapping buffers are merged into one feature. The merged feature keeps the attribute values of one of the original features, just like Dissolve.\n\nBelow we demonstrate both the fixed and the calculated distance on a layer of 15th-century towns in the Duchy of Guelders (towns_15th_century), with the estimated number of inhabitants in the field inhabitants.\n\nInput\n  Input layers and toolGeometriesAttribute table\n  \n  The input layer and Buffer in the Processing Toolbox, under Vector geometry\n  towns_15th_century: the towns of the Duchy of Guelders\n  16 towns, sorted on inhabitants\n\nOutput\n  SettingsOutput: geometriesOutput: attribute table\n  Fixed distance\n  Distance 5 000 metres\n  One buffer of 5 km around every town\n  16 features, with the attributes of their town\n  You type one value under Distance, here 5 000 metres around every town. We did not tick Dissolve result, so every input feature gets its own buffer: the buffers can (and do) partly overlap.\n  Calculated distance\n  (1) Data defined override, (2) Edit…, (3) the expression; under Preview the result for Nijmegen\n  The area of each buffer: inhabitants × 1.25 ha. Nijmegen (7 000 inhabitants) gets a radius of 5.3 km, Wageningen (700 inhabitants) one of 1.7 km\n  16 features, with the attributes of their town\n  Here we want the area of each buffer to reflect the land a town needed to live on. Around 1500, one person needed an estimated 1.25 global hectares: the productive area that supplied food, fuel and materials for one person (a global hectare is an average productive hectare, so this is an approximation). The area of each buffer is therefore the number of inhabitants × 1.25 ha (12 500 m²). Because the area of a circle is π × radius², the radius is √(area / π). As distance, you therefore enter the expression sqrt(\"inhabitants\" * 12500 / pi()) (3).",
+    "crumbs": [
+      "12 Geoprocessing tools",
+      "12.2 Geoprocessing vectors",
+      "12.2.3 Buffers"
+    ]
+  },
+  {
+    "objectID": "geoprocessing/vector-processing-buffers.html#multi-ring-buffer-and-single-sided-buffer",
+    "href": "geoprocessing/vector-processing-buffers.html#multi-ring-buffer-and-single-sided-buffer",
+    "title": "12.2.3 Buffers",
+    "section": "Multi-ring buffer and single sided buffer",
+    "text": "Multi-ring buffer and single sided buffer\nThere are also some tools derived from the Buffer tool. Here we discuss two of them:\n\nWith Multi-ring buffer (constant distance) you can create several rings around each feature, at equal distances (for example 2, 4 and 6 km). The rings do not overlap, so you can count directly how many features lie in each ring.\nSingle sided buffer creates a buffer on only one side of a line, left or right, seen in the direction in which the line was drawn.\n\nBuffers are often used to research which features lie near something. Brandsma and Van der Meulen, for example, used buffer zones around the main waterways of the Duchy of Guelders to examine whether seigneuries clustered near the rivers (Journal of Historical Geography 86, 2024). We use this example below:\nInput\n  Input layers and toolGeometriesAttribute table\n  \n  The input layer and Multi-ring buffer (constant distance) in the Processing Toolbox, under Vector geometry\n  main_rivers (blue) and the seigneuries (points; Margreet Brandsma and Jim van der Meulen)\n  1 feature\n\nOutput\n  SettingsOutput: geometriesOutput: attribute table\n  Multi-ring buffer\n  Number of rings 3, Distance between rings 2 000 metres\n  Three rings of 2 km around the rivers, each in its own colour\n  3 features: 3 rings around the one feature of main_rivers; ringId and distance are added\n  Single sided buffer\n  Distance 3 000 metres, Side left\n  A zone of 3 km along the left bank: all lines in main_rivers run downstream\n  1 feature: one buffer per input feature, and main_rivers has only one\n\nThe estimate of 1.25 global hectares per person around 1500 comes from G. Tóth and C. Szigeti, ‘The historical ecological footprint: from over-population to over-consumption’, Ecological Indicators 60 (2016), 283–291 (doi:10.1016/j.ecolind.2015.06.040). Towns and inhabitants: P. Stabel, ‘Composition et recomposition des réseaux urbains des Pays-Bas au Moyen Âge’, in É. Crouzet-Pavan and É. Lecuppre-Desjardin (eds.), Villes de Flandre et d’Italie (XIIIe–XVIe siècle). Les enseignements d’une comparaison (Turnhout, 2008), 29–63, annex ‘Tableau provisoire de la population des villes des Pays-Bas autour de 1450’, 58–63. Main waterways and the Duchy of Guelders: Historical Atlas of the Low Countries (HALC). Seigneuries: M. Brandsma and J. van der Meulen.",
+    "crumbs": [
+      "12 Geoprocessing tools",
+      "12.2 Geoprocessing vectors",
+      "12.2.3 Buffers"
+    ]
+  },
+  {
+    "objectID": "geoprocessing/converting-geometry-types.html",
+    "href": "geoprocessing/converting-geometry-types.html",
+    "title": "12.2.4 Converting geometry types",
+    "section": "",
+    "text": "These tools turn features of one geometry type into another. They are all in the Processing Toolbox, most of them in the group Vector geometry.",
+    "crumbs": [
+      "12 Geoprocessing tools",
+      "12.2 Geoprocessing vectors",
+      "12.2.4 Converting geometry types"
+    ]
+  },
+  {
+    "objectID": "geoprocessing/converting-geometry-types.html#basic-geometry-conversions",
+    "href": "geoprocessing/converting-geometry-types.html#basic-geometry-conversions",
+    "title": "12.2.4 Converting geometry types",
+    "section": "Basic geometry conversions",
+    "text": "Basic geometry conversions\n\n\n\n\n\n\n\n\n\n\nTransformation\nTool\nResult\nInput\nOutput\n\n\n\n\nline or polygon → point\nCentroids\nOne point at the geometric centre of each feature. For an irregular (for example U-shaped) polygon, that point can lie outside the polygon. Point on surface always gives a point inside it. For a curved line, the centroid usually lies off the line.\n\n\n\n\nline or polygon → point\nExtract vertices\nOne point for every vertex\n\n\n\n\nline → point\nPoints along geometry\nPoints at a fixed distance along each line\n\n\n\n\npolygon → line\nPolygons to lines\nThe outline of each polygon as a line\n\n\n\n\npolygon → line\nApproximate medial axis\nThe centreline of each polygon\n\n\n\n\nline → polygon\nLines to polygons\nEach line becomes a polygon. If a line is not closed, its end point is connected to its start point. A straight line of only two points cannot enclose an area: its feature gets an empty geometry.\n\n\n\n\npoint → line\nPoints to path\nOne line through all points, in the order of a field (for example a date).\n\n\n\n\npoint → polygon\nMinimum bounding geometry\nOne polygon around all points. By default, this is the convex hull: the smallest polygon that encloses all points without bending inwards anywhere. Other options are a rectangle or a circle around the points.",
+    "crumbs": [
+      "12 Geoprocessing tools",
+      "12.2 Geoprocessing vectors",
+      "12.2.4 Converting geometry types"
+    ]
+  },
+  {
+    "objectID": "geoprocessing/converting-geometry-types.html#multipart-and-singlepart-features",
+    "href": "geoprocessing/converting-geometry-types.html#multipart-and-singlepart-features",
+    "title": "12.2.4 Converting geometry types",
+    "section": "Multipart and singlepart features",
+    "text": "Multipart and singlepart features\nAs you learned in Multipart features, one feature can consist of several parts. These tools split such features, or change the geometry type of a layer to multipart.\nMultipart to singleparts\n\n  InputThe County of Namur1 feature\n  OutputEach part became a single part polygon57 features with identical attribute values\n\nIt splits a multipart feature, so that every part of the multipart becomes a feature on its own. They all inherit all attribute values of the original. The geometry type of the layer changes from MultiPolygon to Polygon.\n\nPromote to multipart\n\n  Input57 polygon featuresLayer Properties ▸ Information ▸ Geometry type: Polygon\n  Output57 multipolygon featuresLayer Properties ▸ Information ▸ Geometry type: MultiPolygon\n\nIt changes the geometry type from single part to multipart. At first there is no visible difference: every original single part is then just a multipart with one part. It does, however, give you the opportunity to dissolve features that do not touch, or to add parts to features.\n\n\nData: the County of Namur around 1500, its local units and localities, and the Meuse: Historical Atlas of the Low Countries (HALC).",
+    "crumbs": [
+      "12 Geoprocessing tools",
+      "12.2 Geoprocessing vectors",
+      "12.2.4 Converting geometry types"
+    ]
+  },
+  {
+    "objectID": "geoprocessing/fixing-geometries.html",
+    "href": "geoprocessing/fixing-geometries.html",
+    "title": "12.2.5 Cleaning geometries",
+    "section": "",
+    "text": "Your geodata are not always as clean as you would like. After processing data, ‘invalid’ geometries can appear. When you bring together different complementary datasets, it may turn out that they do not fit together perfectly after all, leaving small gaps. Or the quality of a vectorisation may not suit the scale at which you want to work. If it is too coarse, your data are likely to look angular; if it is too detailed, your layer becomes heavy and slow. In the latter case, irregular lines can moreover look like one thick line, so that the map and its legend are no longer clear. For all these scenarios, QGIS offers tools to clean up your data.",
+    "crumbs": [
+      "12 Geoprocessing tools",
+      "12.2 Geoprocessing vectors",
+      "12.2.5 Cleaning geometries"
+    ]
+  },
+  {
+    "objectID": "geoprocessing/fixing-geometries.html#invalid-geometries",
+    "href": "geoprocessing/fixing-geometries.html#invalid-geometries",
+    "title": "12.2.5 Cleaning geometries",
+    "section": "Invalid geometries",
+    "text": "Invalid geometries\nGeometries have to meet certain rules to be valid. For example, a hole must always lie completely inside its polygon, two parts of a multipolygon cannot overlap, and two segments of a polygon cannot cross each other. Invalid geometries are not always immediately visible, and they are usually drawn correctly in the map canvas. But tools often fail when they try to process them. Fortunately, QGIS has tools to fix them and to find them.\n\nFix invalid geometries\nFix geometries (Processing Toolbox ▸ Vector geometry) repairs invalid geometries in a new layer and returns a copy of your layer with all problem cases resolved. The tool offers two repair methods: Structure (the default) and Linework.\nBelow, we give some examples of invalid geometries and how the two methods would resolve them. The numbers and arrowheads follow the outline in the order in which it was drawn.\n\n  Invalid geometries\n  \n  The outline crosses itself: the two diagonal sides cross in the middle.\n  Two parts of the same multipart feature overlap.\n  The outline touches itself in one vertex without crossing.\n  Structure\n  \n  \n  \n  \n  Linework\n  \n  \n  \n  \n\n\n\nCheck validity\nIf you would rather first get an overview of the problem cases instead of fixing everything at once, you can run the Check validity tool (Processing Toolbox ▸ Vector geometry). It returns three layers as a result: one with the valid features, one with the invalid features, and a point layer Error output that marks each problem point, with a message in the attribute table describing the problem.",
+    "crumbs": [
+      "12 Geoprocessing tools",
+      "12.2 Geoprocessing vectors",
+      "12.2.5 Cleaning geometries"
+    ]
+  },
+  {
+    "objectID": "geoprocessing/fixing-geometries.html#gaps-between-neighbouring-polygons",
+    "href": "geoprocessing/fixing-geometries.html#gaps-between-neighbouring-polygons",
+    "title": "12.2.5 Cleaning geometries",
+    "section": "Gaps between neighbouring polygons",
+    "text": "Gaps between neighbouring polygons\nWhen neighbouring polygons were drawn one by one, or come from different sources, their boundaries rarely coincide exactly: thin slivers remain between them. Snap geometries to layer moves the vertices of a layer onto the boundaries of a reference layer, when they lie within a given distance (Tolerance). With the layer itself as reference layer, neighbouring polygons are pulled onto each other.\n\nGeometries: the same features, with vertices moved.\nAttributes: unchanged.\n\nIt’s usually a good method to start with a small tolerance and increase it until the slivers are closed. Pay attention that the tool doesn’t introduce unwanted distortions. Snap geometries to layer only moves vertices that lie next to an open space, within the tolerance of another feature in the reference layer: boundaries that already coincide stay as they are. With a large tolerance, however, intended openings close as well or get reshaped, such as a narrow space between two features.\nBelow, we demonstrate this tool on the working map of the late medieval principalities (brabant_mechelen): a narrow sliver remains between Brabant and the lordship of Mechelen. Snap geometries to layer with a tolerance of 5 m closes it.\nInput\n  Input layer and toolGeometriesDetail\n  \n  The input layer and Snap geometries to layer in the Processing Toolbox, under Vector geometry\n  brabant_mechelen: Brabant (orange) and Mechelen (purple), with the neighbouring principalities in grey; the red circle marks the detail\n  A narrow sliver between Brabant and Mechelen\n\nOutput\n  SettingsOutput: geometriesOutput: detail\n  Snap\n  Reference layer the same layer, Tolerance 5 m\n  Brabant and Mechelen, snapped\n  The sliver is closed",
+    "crumbs": [
+      "12 Geoprocessing tools",
+      "12.2 Geoprocessing vectors",
+      "12.2.5 Cleaning geometries"
+    ]
+  },
+  {
+    "objectID": "geoprocessing/fixing-geometries.html#holes",
+    "href": "geoprocessing/fixing-geometries.html#holes",
+    "title": "12.2.5 Cleaning geometries",
+    "section": "Holes",
+    "text": "Holes\nSometimes a polygon contains unwanted holes. Often these are the result of problems during processing with tools such as Dissolve or Union. In other cases, you simply want to get rid of holes that were once made on purpose. For this, QGIS has the Delete holes tool (Processing Toolbox ▸ Vector geometry).\nDelete holes removes the holes from polygons, optionally only those smaller than an area that you choose (Remove holes with area less than).\nIn the example below, our input layer (brabant_mechelen) contains small holes along the former boundaries of two dissolved principalities (Brabant and Mechelen). They are the result of inconsistencies between the two boundaries when the principalities were dissolved. We want to delete these, without deleting the real enclaves in the duchy.\nInput\n  Input layer and toolGeometriesDetail\n  \n  The input layer and Delete holes in the Processing Toolbox, under Vector geometry\n  brabant_mechelen, with the neighbouring principalities in grey; the red frame marks the detail\n  Broken lines of small holes, where the boundaries of the two used to be\n\nOutput\n  SettingsOutput: geometriesOutput: detail\n  Delete holes\n  Remove holes with area less than 500 000 m² (50 ha)\n  9 holes are left: the real enclaves\n  The small holes are gone",
+    "crumbs": [
+      "12 Geoprocessing tools",
+      "12.2 Geoprocessing vectors",
+      "12.2.5 Cleaning geometries"
+    ]
+  },
+  {
+    "objectID": "geoprocessing/fixing-geometries.html#simplify-and-smooth",
+    "href": "geoprocessing/fixing-geometries.html#simplify-and-smooth",
+    "title": "12.2.5 Cleaning geometries",
+    "section": "Simplify and smooth",
+    "text": "Simplify and smooth\nSimplify removes vertices that hardly change the shape: under Tolerance, you choose how far the simplified line may deviate from the original. That is useful when a very detailed line becomes restless when you zoom out, such as a detailed medieval boundary. QGIS offers several simplification algorithms under Simplification method. In the example below, we choose Snap to grid. Further, we set the tolerance to 1 km. As a result, our input feature of Brabant around 1500 (brabant_1500, from HALC) is reduced from 15 208 to 2 686 vertices.\nInput\n  Input layer and toolGeometriesDetail\n  \n  The input layer and Simplify in the Processing Toolbox, under Vector geometry\n  brabant_1500: 15 208 vertices, with the neighbouring principalities in grey; the red frame marks the detail\n  Zoomed in: every bend of the boundary\n\nOutput\n  SettingsOutput: geometriesOutput: detail\n  Simplify\n  Simplification method Snap to grid, Tolerance 1 000 metres\n  2 686 vertices: at this scale the same outline, but calmer\n  Zoomed in, the simplified line is angular and no longer fits the neighbouring principalities\n\nSmooth does the opposite: it rounds off sharp corners by adding vertices. That is useful when you want to make roughly drawn geometries smoother, or when you simply want to create a calmer-looking whole.\nInput\n  Input layer and toolGeometriesDetail\n  \n  The input layer and Smooth in the Processing Toolbox, under Vector geometry\n  principalities, centred on Brabant; the red frame marks the detail\n  Zoomed in: an exclave of Namur\n\nOutput\n  SettingsOutput: geometriesOutput: detail\n  Smooth\n  Iterations 3, Offset 0.25\n  The same map, smoothed\n  The exclave, rounded off\n\n\n\n\n\n\n\nSimplify and Smooth process each polygon separately. Neighbouring polygons that shared a boundary may no longer fit together exactly afterwards: small gaps and overlaps appear along that boundary.\n\n\n\nData: late medieval principalities: working map by Hans Blomme, adapted to illustrate some of the use cases discussed. Brabant around 1500: Historical Atlas of the Low Countries (HALC).",
+    "crumbs": [
+      "12 Geoprocessing tools",
+      "12.2 Geoprocessing vectors",
+      "12.2.5 Cleaning geometries"
+    ]
+  },
+  {
+    "objectID": "geoprocessing/raster-processing.html",
+    "href": "geoprocessing/raster-processing.html",
+    "title": "12.3.1 Merging and clipping",
+    "section": "",
+    "text": "You already learned how to merge different vector layers, or conversely ‘cut’ parts out of them (see Merging and dissolving and Overlay operations). This is also possible with rasters. You find the tools for this in the Processing Toolbox under GDAL.",
+    "crumbs": [
+      "12 Geoprocessing tools",
+      "12.3 Geoprocessing rasters",
+      "12.3.1 Merging and clipping"
+    ]
+  },
+  {
+    "objectID": "geoprocessing/raster-processing.html#merge",
+    "href": "geoprocessing/raster-processing.html#merge",
+    "title": "12.3.1 Merging and clipping",
+    "section": "Merge",
+    "text": "Merge\nMerge combines several rasters into one, analogous to how Merge vector layers works for vector layers (see Merging and dissolving). Where the rasters overlap, the raster that comes last in the list of Input layers wins.\n\n\n\n\n\n\nWith Merge, always use rasters with the same CRS. The algorithm does not reproject, so rasters with a different CRS end up in the wrong place. Reproject such rasters first with Warp (reproject) (see 5.2.3).\n\n\n\nFor example, if we want to analyse the relief of the County of Hainaut, we need the elevation data of three governments: the Walloon, the Flemish and the French. By merging these digital elevation models (DEMs), we can analyse the raster values and create a uniform layout throughout the whole map.\nInput\n  \n  County of Hainaut, the French raster france_dem (reprojected to Belgian Lambert 72), the three Walloon rasters and the Flemish map sheets, and Merge in the Processing Toolbox, under GDAL ▸ Raster miscellaneous\n\nOutput\n  SettingsOutput\n  Merge\n  Input layers: france_dem, the Flemish map sheets and the three Walloon rasters\n  Merged: one DEM for the whole area",
+    "crumbs": [
+      "12 Geoprocessing tools",
+      "12.3 Geoprocessing rasters",
+      "12.3.1 Merging and clipping"
+    ]
+  },
+  {
+    "objectID": "geoprocessing/raster-processing.html#clip",
+    "href": "geoprocessing/raster-processing.html#clip",
+    "title": "12.3.1 Merging and clipping",
+    "section": "Clip",
+    "text": "Clip\nWith Clip raster by extent, you cut out a rectangle of an input raster. You do so by specifying the highest and lowest x and y coordinates of the area you want to extract. You can fill in these coordinates by hand, or fetch them from other elements, such as the extent of a layer in your project, the current map canvas or a map item in a layout. To do so, click the button  next to Clipping extent.\nClip raster by mask layer works similarly, but allows you to cut a raster along the outline of a polygon layer: the cells outside get no value.\nFor the examples below, we use the Merged layer we created above as input.\nOutput\n  SettingsOutput\n  Clip by extent\n  Clipping extent: calculated from County of Hainaut with the button framed in red (here with its list open)\n  A rectangle around the county\n  Clip by mask\n  Mask layer County of Hainaut, Match the extent of the clipped raster to the extent of the mask layer ticked\n  Only the county itself\n\nTerrain models: Service public de Wallonie, Relief de la Wallonie – Modèle Numérique de Terrain 2013–2014 (© SPW 2013–2014, CC BY 4.0), resampled from 1 m to 25 m; IGN, BD ALTI 25 m, édition 2021-09-20 (Licence Ouverte 2.0); Digitaal Vlaanderen, Digitaal Hoogtemodel Vlaanderen II, DTM 5 m (Modellicentie Gratis Hergebruik), resampled to 25 m. County of Hainaut: Historical Atlas of the Low Countries (HALC).",
+    "crumbs": [
+      "12 Geoprocessing tools",
+      "12.3 Geoprocessing rasters",
+      "12.3.1 Merging and clipping"
+    ]
+  },
+  {
+    "objectID": "geoprocessing/raster-calculator.html",
+    "href": "geoprocessing/raster-calculator.html",
+    "title": "12.3.2 The raster calculator",
+    "section": "",
+    "text": "In the previous chapter, you learned how to calculate attribute values with expressions in the Field Calculator. A similar tool exists for rasters: the Raster calculator (Raster ▸ Raster Calculator…). You can use it to create a new raster in which each cell’s value is calculated from an expression.\nCompared to other contexts where you use expressions in QGIS, the options in the raster calculator are limited. The building blocks available are the raster bands of your project (A), numbers, mathematical and logical operators, and a handful of mathematical functions (B). As with other expression builders, you can construct an expression by clicking these building blocks, or type it directly into the expression field (C).\nWhen your expression is ready, first configure the desired settings of the result raster (D), such as the extent and file format, and click OK to generate the output.\n\n\n\n\n\nThe raster calculator has several practical use cases, such as converting units (for example from degrees Fahrenheit to degrees Celsius) or calculating the difference between two overlapping rasters. Below, we give some concrete examples of what you can do with the raster calculator.\n\nMathematical value calculations\nWe have a temperature model for January and August for the period 1970–2000. We want to use it for a historical case: the climate around 1500. We know that around that time, the temperature in winter was about 1.4 °C colder, and in summer about 0.7 °C colder. Of course, a real scientific temperature analysis would require more attention to regional differences. Here, we use it mainly as a rough use case to demonstrate the options of the raster calculator.\nInput\n  Input layerMapIdentify Results\n  \n  temperature_january_celsius with its band legend\n  The cursor of Identify Features on one cell\n  3.25 °C in that cell\n\nOutput\n  SettingsOutput: mapOutput: Identify Results\n  Calculation\n  \"temperature_january_celsius@1\" - 1.4\n  january_1500, the same cell\n  1.85 °C\n  Every cell of january_1500 is 1.4 °C colder than the same cell in temperature_january_celsius: 3.25 °C becomes 1.85 °C.\n  True or false\n  \"temperature_january_celsius@1\" - 1.4 &lt; 0\n  january_1500_below_zero: 1 (purple) where the average January temperature around 1500 was below 0 °C; 0 is transparent\n  No data: 1.85 is not below 0, so the cell is 0, which is set as NoData\n  If we write the expression as a comparison, every cell gets 1 (true) or 0 (false). In this example, 1 (purple) means that the average January temperature around 1500 was below 0 °C. Where this is not the case, the cells stay transparent, because 0 is set as NoData value. With AND and OR you combine several conditions.\n\n\n\nCalculations with multiple layers\nWe can also use multiple raster bands together in the raster calculator. Below, we demonstrate this by calculating the difference between the summer and winter temperatures around 1500.\nInput\n  Input layersMapIdentify Results\n  \n  august_1500 and january_1500\n  The map shows only the top layer, august_1500\n  Mode Top Down: 17.12 °C in august_1500, 1.85 °C in january_1500\n\nOutput\n  SettingsOutput: mapOutput: Identify Results\n  Calculation\n  \"august_1500@1\" - \"january_1500@1\"\n  difference_1500, the same cell\n  15.28 °C\n  For each cell, QGIS subtracts the January value from the August value of the overlapping cell. For the cell at the cursor: 17.12 − 1.85 = 15.28 °C.\n\nSource: A.F.V. van Engelen, J. Buisman and F. IJnsen, ‘A millennium of weather, winds and water in the Low Countries’, in P.D. Jones et al. (eds), History and Climate, New York, Springer, 2001, 101–124 (doi:10.1007/978-1-4757-3365-5_6).",
+    "crumbs": [
+      "12 Geoprocessing tools",
+      "12.3 Geoprocessing rasters",
+      "12.3.2 The raster calculator"
+    ]
+  },
+  {
+    "objectID": "geoprocessing/interpolating.html",
+    "href": "geoprocessing/interpolating.html",
+    "title": "12.3.3 Heatmaps and interpolations",
+    "section": "",
+    "text": "This page covers two ways to create a raster based on a point layer: a heatmap and interpolation.",
+    "crumbs": [
+      "12 Geoprocessing tools",
+      "12.3 Geoprocessing rasters",
+      "12.3.3 Heatmaps and interpolations"
+    ]
+  },
+  {
+    "objectID": "geoprocessing/interpolating.html#heatmap",
+    "href": "geoprocessing/interpolating.html#heatmap",
+    "title": "12.3.3 Heatmaps and interpolations",
+    "section": "Heatmap",
+    "text": "Heatmap\nWith Heatmap (Kernel Density Estimation) (Processing Toolbox ▸ Interpolation) you estimate how densely the points of an input layer occur. Each point creates a circular influence area with the chosen radius (Radius). Within that area, each cell receives a contribution from the point: the maximum value (by default 1) at the point itself, decreasing gradually to 0 at the edge. Where the influence of several points overlaps, their contributions add up.\nThree parameters determine how the heatmap is calculated:\n\nThe radius: the distance over which each point influences the surrounding cells. You can use the same radius for all points (Radius) or specify a radius for each point in an attribute field (Radius from field).\nThe weight: by default, every point counts once. You can also use the value of an attribute field (Weight from field).\nThe kernel shape: the curve of the decrease from the point to the edge (Kernel shape, default: Quartic).\n\nRadius from field, Weight from field and Kernel shape are under Advanced Parameters.\nIn the example below, we make a heatmap of population concentrations in the towns of the 15th-century County of Flanders. We use a point layer with known places and their number of inhabitants (towns_15th_century, field inhabitants).\nInput\n  Input layer and toolGeometriesAttribute table\n  \n  The input layer and Heatmap (Kernel Density Estimation) in the Processing Toolbox, under Interpolation\n  towns_15th_century: 60 towns in the County of Flanders\n  The towns, sorted on inhabitants\n\nOutput\n  SettingsOutput\n  Without weight\n  Radius 10 km, no Weight from field\n  Without weight, the heatmap shows where many towns lay close together\n  Weight: inhabitants\n  Radius 10 km, Weight from field inhabitants (under Advanced Parameters)\n  With Weight from field inhabitants, the heatmap shows a smoothed distribution of the urban population, concentrated in Ghent and Bruges\n  Radius 20 km\n  Radius 20 km, Weight from field inhabitants\n  A larger radius: the influence of more distant towns is included, so the result is smoother and nearby towns merge into larger zones",
+    "crumbs": [
+      "12 Geoprocessing tools",
+      "12.3 Geoprocessing rasters",
+      "12.3.3 Heatmaps and interpolations"
+    ]
+  },
+  {
+    "objectID": "geoprocessing/interpolating.html#interpolation",
+    "href": "geoprocessing/interpolating.html#interpolation",
+    "title": "12.3.3 Heatmaps and interpolations",
+    "section": "Interpolation",
+    "text": "Interpolation\nHeatmaps visualise where point observations are concentrated. Areas with high concentrations stand out, while cells outside the influence of any input point receive NoData values. However, a heatmap only reflects the actual distribution of a phenomenon if the dataset is sufficiently complete. Otherwise, an empty area may simply indicate that no observations were recorded there.\nInterpolation goes one step further. Rather than only showing where observations are concentrated, it estimates values at locations where no measurements are available. This is useful for continuous phenomena, such as temperature or elevation, where values are expected to vary gradually across space. A GIS uses an interpolation algorithm to estimate unknown values based on known observations.\nIn QGIS, several interpolation tools are available in the Processing Toolbox, under Interpolation. Two commonly used methods are:\n\nIDW interpolation (Inverse Distance Weighting) calculates a weighted average of all observations for each cell. Nearby observations have a greater influence than more distant ones.\nTIN interpolation (Triangulated Irregular Network) connects the observation points into triangles. Within each triangle, values change linearly between the known observations. Areas outside the outermost points receive NoData values.\n\nBe careful when you apply interpolation to historical data. Many historical phenomena are not continuous. For example, the population of a town with 10 000 inhabitants and a neighbouring town with 2 000 inhabitants does not imply that the countryside between them had a population of 6 000. Interpolating such data could therefore create misleading patterns.\nTo explore how interpolation can be applied to historical data, we use the Neotoma Paleoecology Database. From it, we take pollen samples dating from 1105 to 1297, collected at 208 sites across north-western Europe. The relative share of tree pollen in each sample is used as an indicator of past vegetation. Its proportion varies across the landscape and may reflect differences between areas where woodland remained and areas where it had been cleared for fields and pastures. By interpolating these observations, we can estimate the spatial variation in tree pollen proportions and identify areas with relatively low or high shares. These patterns may indicate where woodland was cleared.\nInput\n  Input layer and toolsGeometriesAttribute table\n  \n  The input layer and the group Interpolation in the Processing Toolbox\n  pollen_sites_1200: the darker, the more tree pollen\n  208 sites, sorted on tree_pollen\n\nOutput\n  SettingsOutput\n  IDW\n  tree_pollen as interpolation attribute, Distance coefficient P 5, cells of 10 km\n  IDW estimates values throughout the chosen extent, even far from the sample sites\n  In IDW interpolation, the Distance coefficient P determines how quickly the influence of a site decreases with distance. With the default value of 2, the many distant sites together still weigh heavily in the estimated values. As a result, the interpolated surface tends towards the overall average, with relatively small variations around individual sites. A higher value of Distance coefficient P makes the interpolation more local: nearby sites have a much greater influence, while distant sites contribute less. This produces more pronounced local variations in the interpolated surface. Here, we use a value of 5 to make these local differences more visible.\n  TIN\n  tree_pollen as interpolation attribute, cells of 10 km\n  Triangles connect the sample sites; no values are estimated outside the outermost sites\n\nThe interpolated surface provides no more than a rough indication of past vegetation patterns and should therefore be interpreted with caution. There are two main reasons for this. First, the pollen samples span a period of almost two centuries. The interpolation therefore combines observations from different moments in time. Second, the spatial distribution of the samples is uneven. In areas where sites are far apart, such as large parts of France, the interpolated values are particularly uncertain.\nData: Neotoma Paleoecology Database and its constituent databases, the European Pollen Database and the Alpine Palynological Database (neotomadb.org), CC BY 4.0; the field doi gives the dataset(s) of each site, with their authors. J.W. Williams et al., ‘The Neotoma Paleoecology Database, a multiproxy, international, community-curated data resource’, Quaternary Research 89 (2018), 156–177 (doi:10.1017/qua.2017.105). Dates: T. Giesecke et al., ‘Towards mapping the late Quaternary vegetation change of Europe’, Vegetation History and Archaeobotany 23 (2014), 75–86 (doi:10.1007/s00334-012-0390-y). Towns and inhabitants (heatmap): P. Stabel, ‘Composition et recomposition des réseaux urbains des Pays-Bas au Moyen Âge’, in É. Crouzet-Pavan and É. Lecuppre-Desjardin (eds.), Villes de Flandre et d’Italie (XIIIe–XVIe siècle). Les enseignements d’une comparaison (Turnhout, 2008), 29–63, annex ‘Tableau provisoire de la population des villes des Pays-Bas autour de 1450’, 58–63.",
+    "crumbs": [
+      "12 Geoprocessing tools",
+      "12.3 Geoprocessing rasters",
+      "12.3.3 Heatmaps and interpolations"
+    ]
+  },
+  {
+    "objectID": "geoprocessing/interactive-vector-tools.html",
+    "href": "geoprocessing/interactive-vector-tools.html",
+    "title": "12.4 Interactive",
+    "section": "",
+    "text": "Try out what you learned in this chapter. Drag, click and change the settings as much as you like, you can’t break anything!",
+    "crumbs": [
+      "12 Geoprocessing tools",
+      "12.4 Interactive"
+    ]
+  },
+  {
+    "objectID": "geoprocessing/interactive-vector-tools.html#overlay",
+    "href": "geoprocessing/interactive-vector-tools.html#overlay",
+    "title": "12.4 Interactive",
+    "section": "Overlay operations",
+    "text": "Overlay operations\nClip, intersection, union and (symmetrical) difference of two polygon layers. Drag the polygons and look at the attributes of the result. See the theory: Overlay.\n\nOpen the tool full screen",
+    "crumbs": [
+      "12 Geoprocessing tools",
+      "12.4 Interactive"
+    ]
+  },
+  {
+    "objectID": "geoprocessing/interactive-vector-tools.html#simplify-smooth",
+    "href": "geoprocessing/interactive-vector-tools.html#simplify-smooth",
+    "title": "12.4 Interactive",
+    "section": "Simplify and smooth",
+    "text": "Simplify and smooth\nSimplify or smooth two neighbouring polygons and compare the result with the input. See the theory: Cleaning geometries.\n\nOpen the tool full screen",
+    "crumbs": [
+      "12 Geoprocessing tools",
+      "12.4 Interactive"
+    ]
+  },
+  {
+    "objectID": "geoprocessing/interactive-vector-tools.html#heatmap",
+    "href": "geoprocessing/interactive-vector-tools.html#heatmap",
+    "title": "12.4 Interactive",
+    "section": "Heatmap",
+    "text": "Heatmap\nTurn towns into a heatmap. Change the radius, the weight and the kernel shape, and drag the towns. See the theory: Heatmaps and interpolations.\n\nOpen the tool full screen",
+    "crumbs": [
+      "12 Geoprocessing tools",
+      "12.4 Interactive"
+    ]
+  },
+  {
+    "objectID": "geoprocessing/interactive-vector-tools.html#interpolation",
+    "href": "geoprocessing/interactive-vector-tools.html#interpolation",
+    "title": "12.4 Interactive",
+    "section": "Interpolation",
+    "text": "Interpolation\nTurn measurement points into a raster with IDW or TIN. Drag the points and change their values. See the theory: Heatmaps and interpolations.\n\nOpen the tool full screen",
+    "crumbs": [
+      "12 Geoprocessing tools",
+      "12.4 Interactive"
+    ]
   }
 ]
